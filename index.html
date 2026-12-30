@@ -180,53 +180,56 @@
 Kit.voxel({
   title: 'Cube Cat, Sitting Up',
   by: 'Bean',
-  note: 'Test: can a cube body read as a cat with weight inside it? Wide at the haunches, narrow at the chest, tail round the feet.',
+  note: 'v2: wider at the base, fat haunches, chest pushed forward under the head, tail wrapped right round the front paws.',
   palette: { f: '#d9a05b', d: '#b07a3a', l: '#ecc183', k: '#2a2622', p: '#e89aa0', w: '#f6efe0', g: '#7fae5a' },
   mm: 2, spin: true, yaw: 0.5, pitch: 0.4,
   build(m) {
-    // body: pear shape, wide low
-    m.ellipsoid(0, 10, -2, 9, 10, 9, 'f');
-    // haunches
-    m.ellipsoid(-7, 6, -1, 4, 6, 8, 'f');
-    m.ellipsoid(7, 6, -1, 4, 6, 8, 'f');
-    // chest, lighter
-    m.ellipsoid(0, 11, 4, 5, 7, 3, 'w');
+    // body
+    m.ellipsoid(0, 10, -2, 10, 11, 10, 'f');
+    // bulging haunches
+    m.ellipsoid(-9, 6, -2, 5, 7, 9, 'f');
+    m.ellipsoid(9, 6, -2, 5, 7, 9, 'f');
+    // chest forward
+    m.ellipsoid(0, 12, 5, 6, 8, 5, 'w');
+    // neck block under the head
+    m.ellipsoid(0, 19, 4, 6, 4, 5, 'f');
     // flatten the floor
-    m.carve.box(-20, -5, -20, 40, 5, 40);
+    m.carve.box(-25, -5, -25, 50, 5, 50);
     // front legs
-    m.box(-4, 0, 4, 3, 9, 3, 'f');
-    m.box(2, 0, 4, 3, 9, 3, 'f');
+    m.box(-5, 0, 6, 3, 9, 3, 'f');
+    m.box(3, 0, 6, 3, 9, 3, 'f');
     // paws
-    m.box(-4, 0, 7, 3, 2, 2, 'w');
-    m.box(2, 0, 7, 3, 2, 2, 'w');
-    // head
-    m.ellipsoid(0, 23, 2, 7, 6, 6, 'f');
-    m.box(-5, 18, 5, 11, 3, 2, 'l');
+    m.box(-5, 0, 9, 3, 2, 2, 'w');
+    m.box(3, 0, 9, 3, 2, 2, 'w');
+    // head, forward
+    m.ellipsoid(0, 24, 5, 7, 6, 6, 'f');
+    m.box(-5, 19, 8, 11, 3, 2, 'l');
     // folded ears
-    m.box(-7, 27, 1, 4, 2, 3, 'd');
-    m.box(4, 27, 1, 4, 2, 3, 'd');
-    m.box(-6, 29, 1, 2, 1, 2, 'd');
-    m.box(5, 29, 1, 2, 1, 2, 'd');
+    m.box(-7, 28, 4, 4, 2, 3, 'd');
+    m.box(4, 28, 4, 4, 2, 3, 'd');
+    m.box(-6, 30, 4, 2, 1, 2, 'd');
+    m.box(5, 30, 4, 2, 1, 2, 'd');
     // face
-    m.box(-4, 23, 7, 2, 2, 1, 'k');
-    m.box(3, 23, 7, 2, 2, 1, 'k');
-    m.set(0, 21, 8, 'p');
-    m.set(-1, 20, 8, 'k'); m.set(1, 20, 8, 'k');
-    // stripes on forehead
-    m.box(0, 27, 6, 1, 2, 1, 'd');
-    m.box(-3, 27, 5, 1, 2, 1, 'd');
-    m.box(3, 27, 5, 1, 2, 1, 'd');
-    // tail wrapped round the feet: from back right, round the front
-    m.box(6, 0, -8, 3, 3, 4, 'd');
-    m.box(8, 0, -4, 3, 3, 6, 'd');
-    m.box(8, 0, 2, 3, 3, 6, 'd');
-    m.box(4, 0, 8, 5, 3, 3, 'd');
-    m.box(-1, 0, 9, 5, 3, 3, 'f');
-    m.box(-1, 1, 9, 2, 2, 2, 'w');
+    m.box(-4, 24, 10, 2, 2, 1, 'k');
+    m.box(3, 24, 10, 2, 2, 1, 'k');
+    m.set(0, 22, 11, 'p');
+    m.set(-1, 21, 11, 'k'); m.set(1, 21, 11, 'k');
+    // forehead stripes
+    m.box(0, 28, 9, 1, 2, 1, 'd');
+    m.box(-3, 28, 8, 1, 2, 1, 'd');
+    m.box(3, 28, 8, 1, 2, 1, 'd');
+    // tail: back right, along the side, round the front of the paws
+    m.box(8, 0, -12, 4, 3, 4, 'd');
+    m.box(11, 0, -8, 3, 3, 8, 'd');
+    m.box(11, 0, 0, 3, 3, 8, 'd');
+    m.box(9, 0, 8, 5, 3, 4, 'd');
+    m.box(-9, 0, 12, 22, 3, 3, 'f');
+    m.box(-12, 0, 8, 4, 3, 5, 'f');
+    m.box(-1, 1, 12, 3, 2, 2, 'w');
     // spots on back
-    m.set(-3, 15, -10, 'd'); m.set(3, 12, -10, 'd'); m.set(0, 9, -11, 'd');
-    m.set(-9, 8, 0, 'd'); m.set(9, 10, 0, 'd');
-    // little shade under the belly edge
+    m.set(-3, 16, -11, 'd'); m.set(3, 13, -12, 'd'); m.set(0, 9, -12, 'd');
+    m.set(-14, 8, -2, 'd'); m.set(14, 10, -2, 'd');
+    // shade under edge
     m.paint((x, y, z, c) => (y === 0 && c === 'f') ? 'd' : null);
   }
 });
